@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emad Yar Bank | Demo</title>
+<style>
+:root{--navy:#071426;--panel:#10243b;--gold:#e5bd68;--muted:#a8b6c8;--white:#f7f8fb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top right,#183451 0,#071426 48%);font-family:Arial,sans-serif;color:var(--white);min-height:100vh}
+header{padding:24px max(22px,calc((100% - 1050px)/2));border-bottom:1px solid #ffffff20;display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:21px;font-weight:800;letter-spacing:.4px}.brand span{color:var(--gold)}.tag{font-size:11px;color:var(--gold);border:1px solid #e5bd6866;padding:7px 10px;border-radius:20px}
+main{max-width:1050px;margin:42px auto;padding:0 20px}.notice{background:#5a421b55;border:1px solid #e5bd6866;color:#f5d99b;padding:12px 15px;border-radius:12px;font-size:13px;line-height:1.5;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}.card{background:linear-gradient(145deg,#142b45,#0d1d31);border:1px solid #ffffff18;border-radius:20px;padding:25px;box-shadow:0 18px 45px #0003}
+.label{color:var(--muted);font-size:13px}.balance{font-size:clamp(32px,6vw,46px);font-weight:800;margin:12px 0 7px}.currency{color:var(--gold);font-size:13px}
+h2{font-size:19px;margin:0 0 20px}input,select{width:100%;padding:14px;border-radius:10px;border:1px solid #ffffff26;background:#09182a;color:white;font-size:15px;margin:8px 0 16px;outline:none}button{width:100%;background:var(--gold);color:#172235;border:0;border-radius:10px;padding:14px;font-weight:800;font-size:15px;cursor:pointer}button:hover{filter:brightness(1.06)}
+.stat{display:flex;justify-content:space-between;border-top:1px solid #ffffff18;padding:15px 0;color:var(--muted);font-size:13px}.stat strong{color:white}
+#message{font-size:13px;line-height:1.5;margin-top:13px}.activity{margin-top:20px}.activity-item{padding:13px 0;border-top:1px solid #ffffff18;display:flex;justify-content:space-between;gap:10px;font-size:13px}.empty{color:var(--muted);font-size:13px}
+footer{text-align:center;color:#8192a7;font-size:12px;padding:28px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}main{margin:25px auto}header{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">EMAD <span>YAR</span> BANK</div><div class="tag">DIGITAL DEMO</div></header>
+<main>
+<div class="notice"><strong>Demo website only.</strong> This is a fictional banking simulation. No real bank account, payment, or money transfer is connected.</div>
+<div class="grid">
+<section class="card">
+<div class="label">AVAILABLE DEMO BALANCE</div>
+<div class="balance" id="balance">PKR 3,000,000</div>
+<div class="currency">PAKISTANI RUPEE · PKR</div>
+<div style="margin-top:28px" class="stat"><span>Account holder</span><strong>Emad Yar</strong></div>
+<div class="stat"><span>Account type</span><strong>Demo Savings</strong></div>
+<div class="stat"><span>Account status</span><strong style="color:#8de0b1">Active · Demo</strong></div>
+</section>
+<section class="card">
+<h2>Make a demo transfer</h2>
+<label class="label" for="recipient">SEND TO</label>
+<select id="recipient"><option value="Sadiq Bank">Sadiq Bank</option><option value="Waqas Bank">Waqas Bank</option></select>
+<label class="label" for="amount">AMOUNT (PKR)</label>
+<input id="amount" type="number" min="1" step="1" placeholder="Enter amount">
+<label class="label" for="pin">DEMO PIN</label>
+<input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit PIN">
+<button id="send">Confirm demo transfer</button>
+<div id="message" role="status"></div>
+</section>
+</div>
+<section class="card activity">
+<h2>Recent activity</h2>
+<div id="transactions" class="empty">No demo transactions yet.</div>
+</section>
+</main>
+<footer>Emad Yar Bank · Fictional demo interface · Not a financial institution</footer>
+<script>
+let balance=3000000;
+const fmt=n=>"PKR "+n.toLocaleString("en-PK");
+document.getElementById("send").addEventListener("click",()=>{
+ const amount=Number(document.getElementById("amount").value);
+ const pin=document.getElementById("pin").value;
+ const recipient=document.getElementById("recipient").value;
+ const msg=document.getElementById("message");
+ if(pin!=="9999"){msg.style.color="#ff9d9d";msg.textContent="Incorrect demo PIN. Please try again.";return;}
+ if(!Number.isSafeInteger(amount)||amount<=0){msg.style.color="#ff9d9d";msg.textContent="Enter a valid whole-number amount.";return;}
+ if(amount>balance){msg.style.color="#ff9d9d";msg.textContent="Insufficient demo balance.";return;}
+ balance-=amount;
+ document.getElementById("balance").textContent=fmt(balance);
+ const list=document.getElementById("transactions");
+ if(list.classList.contains("empty")){list.classList.remove("empty");list.textContent="";}
+ const item=document.createElement("div");item.className="activity-item";
+ const left=document.createElement("span");left.textContent="Demo transfer to "+recipient;
+ const right=document.createElement("strong");right.textContent="− "+fmt(amount);right.style.color="#f0c879";
+ item.append(left,right);list.prepend(item);
+ msg.style.color="#8de0b1";msg.textContent="Demo transfer successful. No real money was moved.";
+ document.getElementById("amount").value="";document.getElementById("pin").value="";
+});
+</script>
+</body>
+</html>
