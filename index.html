@@ -3,296 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Aariz Waqas Bank — Demo</title>
-
+<meta name="theme-color" content="#071b32">
+<title>Sadiq Bank — Demo Banking</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f5f7fa;
-    color: #172033;
-}
-
-header {
-    background: white;
-    border-bottom: 1px solid #e5e7eb;
-    padding: 20px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-}
-
-.demo {
-    background: #fff3cd;
-    color: #856404;
-    padding: 8px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.container {
-    max-width: 1100px;
-    margin: 35px auto;
-    padding: 0 20px;
-}
-
-.warning {
-    background: #fff8df;
-    border: 1px solid #ead48b;
-    padding: 15px;
-    border-radius: 12px;
-    margin-bottom: 25px;
-    font-size: 14px;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.card {
-    background: white;
-    border: 1px solid #e5e7eb;
-    border-radius: 18px;
-    padding: 25px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
-}
-
-.label {
-    color: #6b7280;
-    font-size: 14px;
-}
-
-.balance {
-    font-size: 38px;
-    font-weight: bold;
-    margin: 10px 0 25px;
-}
-
-.bank-card {
-    background: #172033;
-    color: white;
-    padding: 25px;
-    border-radius: 18px;
-    min-height: 190px;
-}
-
-.chip {
-    width: 45px;
-    height: 32px;
-    background: #ddd;
-    border-radius: 7px;
-    margin: 30px 0;
-}
-
-.card-number {
-    letter-spacing: 3px;
-}
-
-input, select, button {
-    width: 100%;
-    padding: 13px;
-    margin-top: 10px;
-    border-radius: 9px;
-    border: 1px solid #d1d5db;
-    font-size: 15px;
-}
-
-button {
-    background: #172033;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    opacity: 0.9;
-}
-
-.transaction {
-    display: flex;
-    justify-content: space-between;
-    padding: 15px 0;
-    border-bottom: 1px solid #edf0f3;
-}
-
-.out {
-    color: #c24141;
-}
-
-footer {
-    text-align: center;
-    color: #777;
-    font-size: 12px;
-    padding: 30px;
-}
-
-@media (max-width: 750px) {
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    .balance {
-        font-size: 30px;
-    }
-}
+:root{--navy:#071b32;--blue:#123d67;--gold:#d8b56d;--ink:#17283d;--muted:#718096;--line:#e6edf4;--bg:#f3f6fa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--navy);color:white;padding:22px max(5vw,20px);display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:750;letter-spacing:.2px}.mark{width:38px;height:38px;border:1px solid #c9a45e;border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:800}
+.pill{font-size:11px;letter-spacing:1px;font-weight:800;padding:8px 12px;border-radius:30px;background:#fff0cf;color:#745019}
+main{max-width:1120px;margin:34px auto;padding:0 20px}.notice{padding:13px 16px;border:1px solid #ead6a7;background:#fff9eb;color:#745b2e;border-radius:12px;font-size:13px;line-height:1.55;margin-bottom:22px}
+.welcome{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}.welcome h1{font-size:26px;margin:0 0 5px}.welcome p{margin:0;color:var(--muted);font-size:14px}
+.layout{display:grid;grid-template-columns:1.12fr .88fr;gap:20px}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 28px #102c4b08}
+.balance-card{background:linear-gradient(125deg,#071b32,#164a72);color:white;position:relative;overflow:hidden;min-height:220px}.balance-card:after{content:"";position:absolute;width:230px;height:230px;border:1px solid #ffffff18;border-radius:50%;right:-65px;top:65px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.eyebrow{font-size:12px;color:#c4d4e3;letter-spacing:1.1px;text-transform:uppercase}.amount{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-1px;margin:12px 0 26px}.account-row{display:flex;justify-content:space-between;gap:15px;color:#d7e2ed;font-size:12px;position:relative;z-index:1}
+.panel h2{font-size:18px;margin:0 0 18px}.field{display:block;font-size:13px;font-weight:650;color:#526276;margin:15px 0 7px}
+input,select{width:100%;padding:13px 14px;border:1px solid #dce4ed;border-radius:10px;background:white;font:inherit;color:var(--ink);outline:none}input:focus,select:focus{border-color:#497da8;box-shadow:0 0 0 3px #497da81c}
+button{width:100%;margin-top:18px;padding:14px;border:0;border-radius:10px;background:var(--navy);color:white;font-size:14px;font-weight:750;cursor:pointer}button:hover{background:#123d67}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:12px 0 0}
+.history{margin-top:20px}.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.history-head h2{margin:0}.count{font-size:12px;color:var(--muted)}
+.tx{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #eef2f6}.tx:last-child{border-bottom:0}.tx-title{font-weight:700;font-size:14px}.tx-sub{font-size:12px;color:var(--muted);margin-top:4px}.tx-amount{font-weight:750;color:#b34444;font-size:14px;white-space:nowrap}.opening{color:#16815a}
+footer{text-align:center;color:#8491a0;font-size:11px;padding:28px 15px 35px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.welcome{align-items:start;flex-direction:column}header{padding:17px 20px}.brand{font-size:19px}.panel{padding:20px}}
 </style>
 </head>
-
 <body>
-
-<header>
-    <div class="logo">Aariz Waqas Bank</div>
-    <div class="demo">FICTIONAL DEMO</div>
-</header>
-
-<div class="container">
-
-    <div class="warning">
-        <strong>DEMO ONLY:</strong>
-        This is a fictional banking website. No real money,
-        bank accounts, cards, or financial services are connected.
-    </div>
-
-    <div class="grid">
-
-        <div class="card">
-            <div class="label">Available Demo Balance</div>
-
-            <div class="balance" id="balance">
-                PKR 2,000,000,000
-            </div>
-
-            <div class="bank-card">
-                <strong>AWB • DEMO CARD</strong>
-
-                <div class="chip"></div>
-
-                <div class="card-number">
-                    0000 0000 0000 0000
-                </div>
-
-                <br>
-
-                <small>AARIZ WAQAS • DEMO</small>
-            </div>
-        </div>
-
-        <div class="card">
-            <h2>Demo Transfer</h2>
-
-            <label class="label">Send to</label>
-
-            <select id="bank">
-                <option>Nodbandughgh Bank</option>
-                <option>Emad Bank</option>
-                <option>Sadiq Bank</option>
-                <option>Aariz Waqas Bank</option>
-            </select>
-
-            <br><br>
-
-            <label class="label">Amount (PKR)</label>
-
-            <input
-                id="amount"
-                type="number"
-                placeholder="Enter demo amount"
-            >
-
-            <button onclick="makeTransfer()">
-                Make Demo Transfer
-            </button>
-        </div>
-
-    </div>
-
-    <br>
-
-    <div class="card">
-        <h2>Demo Transactions</h2>
-
-        <div id="transactions">
-            <div class="transaction">
-                <span>Opening demo balance</span>
-                <strong>+ PKR 2,000,000,000</strong>
-            </div>
-        </div>
-    </div>
-
+<header><div class="brand"><span class="mark">S</span><span>Sadiq Bank</span></div><span class="pill">DEMO ACCOUNT</span></header>
+<main>
+<div class="notice"><strong>Simulation only:</strong> Sadiq Bank is a fictional demo. The displayed PKR balance and transfers are not real funds, do not reach any bank, and are stored only in this browser session.</div>
+<div class="welcome"><div><h1>Welcome back</h1><p>Your demo account overview</p></div></div>
+<div class="layout">
+<section class="panel balance-card">
+<div class="eyebrow">Available demo balance</div>
+<div class="amount" id="balance">PKR 3,000,000</div>
+<div class="account-row"><span>SAQIQ • DEMO ACCOUNT</span><span>PKR · PAKISTAN</span></div>
+</section>
+<section class="panel">
+<h2>Send a demo transfer</h2>
+<label class="field" for="recipient">Choose recipient bank</label>
+<select id="recipient"><option value="Emad Bank">Emad Bank</option><option value="Waqas Bank">Waqas Bank</option></select>
+<label class="field" for="amount">Transfer amount (PKR)</label>
+<input id="amount" type="number" min="1" step="1" placeholder="e.g. 5000" inputmode="numeric">
+<button id="transferBtn" type="button">Continue to PIN</button>
+<p class="hint">A demo PIN confirmation is required before the simulated balance is updated.</p>
+</section>
 </div>
-
-<footer>
-    Aariz Waqas Bank © 2026<br>
-    Fictional demonstration website — No real banking services
-</footer>
-
+<section class="panel history">
+<div class="history-head"><h2>Recent activity</h2><span class="count" id="txCount">1 transaction</span></div>
+<div id="transactions"><div class="tx"><div><div class="tx-title">Opening demo balance</div><div class="tx-sub">Sadiq Bank · Demo account</div></div><div class="tx-amount opening">+ PKR 3,000,000</div></div></div>
+</section>
+</main>
+<footer>Sadiq Bank © 2026 · Fictional banking interface for learning and demonstration only.</footer>
 <script>
-
-let balance = 2000000000;
-
-function formatMoney(number) {
-    return "PKR " + number.toLocaleString("en-PK");
+let balance = 3000000;
+let count = 1;
+const DEMO_PIN = "9999";
+const balanceEl = document.getElementById("balance");
+const amountEl = document.getElementById("amount");
+const recipientEl = document.getElementById("recipient");
+const transactionsEl = document.getElementById("transactions");
+function money(value){return "PKR " + value.toLocaleString("en-PK");}
+function updateBalance(){balanceEl.textContent = money(balance);}
+function transfer(){
+  const amount = Number(amountEl.value);
+  const recipient = recipientEl.value;
+  if(!Number.isSafeInteger(amount) || amount <= 0){alert("Enter a valid whole-number amount.");amountEl.focus();return;}
+  if(amount > balance){alert("Transfer declined: insufficient demo balance.");return;}
+  const pin = window.prompt("Enter your 4-digit demo PIN to confirm this simulated transfer:");
+  if(pin === null) return;
+  if(pin !== DEMO_PIN){alert("Incorrect demo PIN. No transfer was made.");return;}
+  balance -= amount;
+  count += 1;
+  updateBalance();
+  const row = document.createElement("div");
+  row.className = "tx";
+  const left = document.createElement("div");
+  const title = document.createElement("div");
+  title.className = "tx-title";
+  title.textContent = "Transfer to " + recipient;
+  const sub = document.createElement("div");
+  sub.className = "tx-sub";
+  sub.textContent = "Just now · Demo transfer";
+  left.append(title, sub);
+  const value = document.createElement("div");
+  value.className = "tx-amount";
+  value.textContent = "− " + money(amount);
+  row.append(left, value);
+  transactionsEl.prepend(row);
+  document.getElementById("txCount").textContent = count + " transactions";
+  amountEl.value = "";
+  alert("Demo transfer successful!\n" + money(amount) + "\nRecipient: " + recipient + "\nNo real money was moved.");
 }
-
-function makeTransfer() {
-
-    const amountInput = document.getElementById("amount");
-    const bank = document.getElementById("bank").value;
-
-    const amount = Number(amountInput.value);
-
-    if (!amount || amount <= 0) {
-        alert("Please enter a valid demo amount.");
-        return;
-    }
-
-    if (amount > balance) {
-        alert("Demo transfer declined: insufficient demo balance.");
-        return;
-    }
-
-    balance -= amount;
-
-    document.getElementById("balance").innerText =
-        formatMoney(balance);
-
-    const transaction = document.createElement("div");
-
-    transaction.className = "transaction";
-
-    transaction.innerHTML =
-        "<span>Demo transfer to " + bank + "</span>" +
-        "<strong class='out'>− " +
-        formatMoney(amount) +
-        "</strong>";
-
-    document
-        .getElementById("transactions")
-        .prepend(transaction);
-
-    amountInput.value = "";
-
-    alert(
-        "Demo transfer successful!\n\n" +
-        formatMoney(amount) +
-        "\nTo: " + bank
-    );
-}
-
+document.getElementById("transferBtn").addEventListener("click", transfer);
+amountEl.addEventListener("keydown", event => {if(event.key === "Enter") transfer();});
 </script>
-
 </body>
 </html>
